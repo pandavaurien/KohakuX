@@ -47,6 +47,7 @@ import com.rfandango.haku_x.data.SaveStateStore
 import com.rfandango.haku_x.data.XboxDisc
 import com.rfandango.haku_x.data.hdd.Dashboard
 import com.rfandango.haku_x.input.PadRouter
+import com.rfandango.haku_x.input.StateHotkeys
 import com.rfandango.haku_x.overlay.OverlayEditorBar
 import com.rfandango.haku_x.ui.theme.AppTheme
 import java.io.File
@@ -414,6 +415,13 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     )
   }
 
+  /** A controller's Select + L1 (quick save) and Select + R1 (quick load): in a running game, no menu or editor up. */
+  private val stateHotkeys = StateHotkeys(
+    enabled = { menuDialogs == 0 && editorBar == null && !relaunchStarted && !activityPaused && nativeStatesAvailable() },
+    onSave = { saveStates.quickSave() },
+    onLoad = { saveStates.quickLoad() },
+  )
+
   /** debug: debug.hakux.state=save:<slot> / load:<slot>, as the menu's (scripted runs). */
   private val stateRequestRunnable = object : Runnable {
     override fun run() {
@@ -504,7 +512,13 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
    */
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
-    if (hasFocus) hideSystemBars()
+    if (hasFocus) {
+      hideSystemBars()
+    } else {
+      /* a dialog (the menu, a quick save's) takes the keys: none stays held */
+      stateHotkeys.reset()
+      router?.releaseAll()
+    }
   }
 
   /** SDL's window style stays full screen: its windowed start showed the status bar for a moment. */
@@ -1053,6 +1067,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
    * it: Controllers.defaults).
    */
   override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    if (stateHotkeys.onKey(event)) return true
     if (event.keyCode == KeyEvent.KEYCODE_BACK && router?.bindsKey(event) != true) {
       if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
         onBack()

@@ -62,6 +62,16 @@ class PadRouter(
     }
   }
 
+  /**
+   * Every controller's keys and sticks let go: the window lost the focus (a
+   * dialog took the keys), so the releases of those held went to it and the
+   * players would hold them on.
+   */
+  fun releaseAll() {
+    states.clear()
+    for (p in assignment.values.toSet()) send(p, PadOut())
+  }
+
   private fun profile(d: InputDevice) = profiles.getOrPut(d.id) { config.profileFor(d) }
 
   /** The key is a controller's that its mapping binds to an Xbox button. */

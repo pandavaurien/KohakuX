@@ -324,6 +324,11 @@
   <string name="overlay_menu_save_state">Save state</string>
   <string name="overlay_menu_load_state">Load state</string>
   <string name="state_slot">Slot %1$d</string>
+  <string name="state_quick">Quick save</string>
+  <string name="state_saving_quick">Quick saving…</string>
+  <string name="state_saved_quick">Quick saved</string>
+  <string name="state_loading_quick">Loading the quick save…</string>
+  <string name="state_quick_none">No quick save for this game yet: Select + L1 makes one.</string>
   <string name="state_empty">Empty</string>
   <string name="state_none">No saved states for this game yet.</string>
   <string name="state_saving">Saving to slot %1$d…</string>

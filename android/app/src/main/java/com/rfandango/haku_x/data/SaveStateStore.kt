@@ -6,7 +6,8 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * A game's savestates (the native core's, native/state): ten slots, each a
+ * A game's savestates (the native core's, native/state): ten slots and the
+ * quick save (slot 0, QUICK: a controller's Select + L1 / R1), each a
  * state file and the frame on screen when it was saved. Kept by the game's
  * key (GameOverrides.gameKey: its title ID and version), so the library and
  * the running game find the same ones however the game was started.
@@ -27,7 +28,7 @@ class SaveStateStore(context: Context, gameKey: String, discUri: String? = null)
   fun thumb(slot: Int) = File(dir, "slot$slot.jpg")
 
   /** The slots holding a state. */
-  fun saved(): List<Int> = (1..SLOTS).filter { state(it).isFile }
+  fun saved(): List<Int> = (QUICK..SLOTS).filter { state(it).isFile }
 
   /** Where a slot's files go (made on first use). */
   fun prepare() {
@@ -64,6 +65,8 @@ class SaveStateStore(context: Context, gameKey: String, discUri: String? = null)
 
   companion object {
     const val SLOTS = 10
+    /** The quick save's slot: Select + L1 saves to it, Select + R1 loads it; the menu's Save state doesn't list it. */
+    const val QUICK = 0
     private const val TAG = "hakuX-library"
 
     /** The slot a state file is (state's slot<N>.hxs), or null. */

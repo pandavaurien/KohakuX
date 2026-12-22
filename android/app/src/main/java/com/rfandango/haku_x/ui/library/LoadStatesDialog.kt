@@ -80,7 +80,9 @@ fun LoadStatesDialog(
             ) {
               Thumbnail(store, slot)
               Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                Text(stringResource(R.string.state_slot, slot), style = MaterialTheme.typography.titleSmall)
+                Text(
+                  if (slot == SaveStateStore.QUICK) stringResource(R.string.state_quick) else stringResource(R.string.state_slot, slot),
+                  style = MaterialTheme.typography.titleSmall)
                 Text(
                   format.format(Date(store.state(slot).lastModified())),
                   style = MaterialTheme.typography.bodySmall,
