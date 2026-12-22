@@ -81,6 +81,14 @@ See [android/README.md](android/README.md). Releases are signed with the
 fork's own key, so a build of yours installs as an update only to a build
 signed with the same key.
 
+## AI-assisted development
+
+KohakuX's changes to hakuX (the frame generation port and its settings, the
+fork's identity and release setup, this README) were developed with the help
+of an AI coding assistant (Claude, by Anthropic), directed and tested by the
+maintainer on a real device. The code is open and reviewable like any other:
+bug reports and reviews are welcome.
+
 ## Credits
 
 - [hakuX](https://github.com/rfandango/hakuX) by rfandango: everything that
