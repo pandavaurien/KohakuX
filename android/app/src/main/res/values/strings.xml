@@ -198,7 +198,7 @@
   <string name="settings_upscale_bilinear">Bilinear</string>
   <string name="settings_upscale_sgsr">Snapdragon GSR (sharper edges)</string>
   <string name="settings_section_frame_gen">Frame generation</string>
-  <string name="frame_gen_desc">Lossless Scaling\'s frame generation (LSFG) puts frames of its own between the game\'s, for smoother motion: a 30 fps game shown at 60, 90 or 120 fps. It needs your own copy of Lossless Scaling, a paid app on Steam: import Lossless.dll from its folder (steamapps/common/Lossless Scaling). Nothing of Lossless Scaling comes with hakuX. The picture is shown a frame later and the GPU works harder: best for games running below the screen\'s refresh rate.</string>
+  <string name="frame_gen_desc">Adds frames between the game\'s for smoother motion (30 fps shown at 60 or more). Needs your own Lossless.dll from Lossless Scaling (paid, on Steam). Adds a frame of delay and uses more GPU.</string>
   <string name="frame_gen_dll">Lossless.dll</string>
   <string name="frame_gen_dll_present">Imported. Tap to replace it.</string>
   <string name="frame_gen_dll_missing">Not imported. Tap to pick it.</string>
