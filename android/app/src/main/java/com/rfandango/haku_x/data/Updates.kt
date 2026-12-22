@@ -26,16 +26,16 @@ import java.net.URL
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * hakuX's releases on GitHub (rfandango/hakuX): the latest one, when it is newer than this app, with
+ * KohakuX's releases on GitHub (pandavaurien/KohakuX): the latest one, when it is newer than this app, with
  * its notes and its APK. A check runs once as the app's screens start, and on demand in the settings;
  * the APK is downloaded into the cache, checked to be this app signed as this app, and handed to the
  * system installer, which asks the user (UpdateInstallReceiver).
  */
 object Updates {
   private const val TAG = "hakuX-update"
-  private const val REPO = "rfandango/hakuX"
+  private const val REPO = "pandavaurien/KohakuX"
   /** The release builds' application id (a debug build's has ".debug"): what the APK must be. */
-  private const val RELEASE_PACKAGE = "com.rfandango.haku_x"
+  private const val RELEASE_PACKAGE = "io.github.pandavaurien.kohakux"
   private const val TIMEOUT_MS = 15_000
 
   class Release(
@@ -91,7 +91,7 @@ object Updates {
       if (apk == null || !newer) return@withContext null
       Release(
         version = version,
-        title = json.optString("name").ifBlank { "hakuX $version" },
+        title = json.optString("name").ifBlank { "KohakuX $version" },
         notes = json.optString("body"),
         apkUrl = apk.getString("browser_download_url"),
         apkSize = apk.optLong("size"),
@@ -167,7 +167,7 @@ object Updates {
     val pm = context.packageManager
     val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else 0
     val info = pm.getPackageArchiveInfo(apk.path, flags) ?: throw IOException("the download isn't an app")
-    if (info.packageName != RELEASE_PACKAGE) throw IOException("the download is ${info.packageName}, not hakuX")
+    if (info.packageName != RELEASE_PACKAGE) throw IOException("the download is ${info.packageName}, not KohakuX")
     if (context.packageName == RELEASE_PACKAGE) {
       val ours = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
         .signingInfo?.apkContentsSigners.orEmpty().map { it.toCharsString() }.toSet()

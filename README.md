@@ -1,3 +1,14 @@
+# KohakuX
+
+KohakuX is an unofficial fork of [hakuX](https://github.com/rfandango/hakuX)
+(rfandango) that adds Lossless Scaling frame generation (x2 to x4, from your
+own `Lossless.dll`; see [the pull request](https://github.com/rfandango/hakuX/pulls)).
+Everything else is hakuX. It installs beside hakuX (its own app id), keeps its
+own data, and is free: the only releases are
+[this repository's](https://github.com/pandavaurien/KohakuX/releases).
+It has nothing to do with Lossless Scaling's authors, and ships none of their
+files. The text below is hakuX's.
+
 # hakuX
 
 hakuX runs original Xbox games on Android (arm64), tuned for Adreno GPUs.

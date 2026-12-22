@@ -27,12 +27,13 @@ android {
   ndkVersion = "29.0.14206865"
 
   defaultConfig {
-    applicationId = "com.rfandango.haku_x"
+    // KohakuX: its own id (the namespace stays, the code is the same), so it installs beside hakuX
+    applicationId = "io.github.pandavaurien.kohakux"
     minSdk = 28
     targetSdk = 36
 
-    versionCode = 9
-    versionName = "1.3.0"
+    versionCode = 10
+    versionName = "1.3.0.1"
 
     ndk {
       abiFilters += listOf("arm64-v8a")
@@ -57,7 +58,7 @@ android {
   buildTypes {
     debug {
       applicationIdSuffix = ".debug"
-      resValue("string", "app_name", "hakuX Debug")
+      resValue("string", "app_name", "KohakuX Debug")
       ndk {
         debugSymbolLevel = "NONE"
       }
@@ -74,7 +75,7 @@ android {
       )
     }
     release {
-      resValue("string", "app_name", "hakuX")
+      resValue("string", "app_name", "KohakuX")
       isMinifyEnabled = true
       proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
