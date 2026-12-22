@@ -986,7 +986,11 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
       if (heldView == null && loadingDialog == null) {
         return
       }
-      if (nativeGetFrameShown() || SystemClock.uptimeMillis() - heldSince > HELD_MAX_MS) {
+      /* frame generation builds its passes on the presenter's thread (3 s on the AYN Thor
+       * without the pipeline cache): nothing new reaches the screen until then, and without
+       * the held frame that was black */
+      val shown = nativeGetFrameShown() && !nativeGetFrameGenStatus().startsWith("starting")
+      if (shown || SystemClock.uptimeMillis() - heldSince > HELD_MAX_MS) {
         heldView?.let { mLayout?.removeView(it) }
         loadingDialog?.dismiss()
         heldView = null

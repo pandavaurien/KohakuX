@@ -6,6 +6,15 @@
 
 #include "LsfgVkCompat.h"
 
+#include <chrono>
+
+// hakuX: the title's pipeline cache (hw/xbox/hle/vk/pcache.c), on the same device. Its 300 or so
+// passes took 3.2 s to compile at every start on the AYN Thor (Turnip), with nothing on screen
+// meanwhile: after a savestate load, three seconds of black. From the cache they come back in a
+// fraction of that, at the next start once the cache was written (at most a minute after boot).
+extern "C" VkPipelineCache hle_pcache_get(void);
+extern "C" void hle_pcache_compiled(void);
+
 namespace Vulkan
 {
 	namespace vk
@@ -227,7 +236,11 @@ namespace Vulkan
 		Pipeline LogicalDevice::CreateComputePipeline(const VkComputePipelineCreateInfo& ci) const
 		{
 			VkPipeline handle = VK_NULL_HANDLE;
-			const VkResult res = vkCreateComputePipelines(m_device, VK_NULL_HANDLE, 1, &ci, nullptr, &handle);
+			const auto t0 = std::chrono::steady_clock::now();
+			const VkResult res = vkCreateComputePipelines(m_device, hle_pcache_get(), 1, &ci, nullptr, &handle);
+			// A compile, not a cache hit (microseconds): the cache has something new to write.
+			if (res == VK_SUCCESS && std::chrono::steady_clock::now() - t0 > std::chrono::milliseconds(2))
+				hle_pcache_compiled();
 			if (res != VK_SUCCESS)
 			{
 				Console.Error("LSFG: vkCreateComputePipelines() failed: %d", static_cast<int>(res));
