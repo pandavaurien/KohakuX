@@ -51,6 +51,11 @@ class AppPrefs(context: Context) {
     get() = sp.getBoolean(NativeCoreActivity.PREF_UNCAP, false)
     set(value) = sp.edit { putBoolean(NativeCoreActivity.PREF_UNCAP, value) }
 
+  /** The screen's refresh rate matched to the game's frames (RefreshRateMatch; read as a game starts or resumes). */
+  var matchRefresh: Boolean
+    get() = sp.getBoolean(NativeCoreActivity.PREF_MATCH_REFRESH, false)
+    set(value) = sp.edit { putBoolean(NativeCoreActivity.PREF_MATCH_REFRESH, value) }
+
   /** Shaders compiled off the render thread, draws needing one skipped meanwhile (read at game start). */
   var asyncShaders: Boolean
     get() = sp.getBoolean(NativeCoreActivity.PREF_ASYNC_SHADERS, true)

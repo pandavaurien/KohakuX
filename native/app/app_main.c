@@ -311,6 +311,22 @@ EXPORT JNIEXPORT jfloatArray JNICALL Java_com_rfandango_haku_1x_NativeCoreActivi
     return a;
 }
 
+/* hw/xbox/hle/host.h: the vblank's period (native/dev/nv2a.c), the video
+ * mode's 50 or 59.94 Hz times a mod's multiplier */
+int64_t hle_host_vblank_period_ns(void);
+
+/* The activity's display mode (RefreshRateMatch): the game's vblank rate in
+ * Hz while it runs, 0 before (no vote for the boot's default mode). */
+EXPORT JNIEXPORT jfloat JNICALL Java_com_rfandango_haku_1x_NativeCoreActivity_nativeGetGuestHz(JNIEnv *env,
+                                                                                          jclass cls)
+{
+    if (SDL_GetAtomicInt(&g_core_state) != 1) {
+        return 0.0f;
+    }
+    const int64_t p = hle_host_vblank_period_ns();
+    return p > 0 ? (float)(1e9 / (double)p) : 0.0f;
+}
+
 /* The FPS overlay and the activity's notice (NativeCoreActivity): frame
  * generation's state, "off", "starting", "x2".."x4", or "unavailable: why". */
 EXPORT JNIEXPORT jstring JNICALL Java_com_rfandango_haku_1x_NativeCoreActivity_nativeGetFrameGenStatus(JNIEnv *env,

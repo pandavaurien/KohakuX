@@ -177,6 +177,8 @@
   <string name="settings_export_logs_failed">Couldn\'t export the logs</string>
   <string name="settings_uncap">Uncapped frame rate</string>
   <string name="settings_uncap_desc">Present every frame at once instead of waiting for the display.</string>
+  <string name="settings_match_refresh">Match the screen\'s refresh rate</string>
+  <string name="settings_match_refresh_desc">Switches the screen to a rate that shows every frame for the same time, where the phone would leave it at one that doesn\'t: a 60 Hz game on a 90 Hz screen, a 50 Hz European game on a screen with a 50 or 100 Hz mode, or frame generation x2 on a 120 Hz screen the phone keeps at 60. Off: the phone chooses.</string>
   <string name="settings_scale">Resolution scale</string>
   <string name="settings_scale_value">%1$dx the game\'s resolution</string>
   <string name="settings_scale_native">1x (native)</string>

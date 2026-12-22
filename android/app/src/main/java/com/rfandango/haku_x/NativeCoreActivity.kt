@@ -415,6 +415,26 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     )
   }
 
+  /** The screen's refresh rate for the frames shown (Settings → Display: Match the refresh rate). */
+  private val refreshMatch by lazy { RefreshRateMatch(this) }
+
+  /**
+   * The game's vblank rate times frame generation's frames per game frame,
+   * once a second: a PAL game sets 50 Hz as it boots, and frame generation
+   * starts a moment after the game. While it starts, no change (one mode
+   * switch, not one for the game and one for frame generation).
+   */
+  private val refreshRunnable = object : Runnable {
+    override fun run() {
+      val status = nativeGetFrameGenStatus()
+      if (!status.startsWith("starting")) {
+        val mult = if (status.startsWith("x")) status.substring(1).toIntOrNull() ?: 1 else 1
+        refreshMatch.update(nativeGetGuestHz() * mult)
+      }
+      fpsHandler.postDelayed(this, REFRESH_POLL_MS)
+    }
+  }
+
   /** A controller's Select + L1 (quick save) and Select + R1 (quick load): in a running game, no menu or editor up. */
   private val stateHotkeys = StateHotkeys(
     enabled = { menuDialogs == 0 && editorBar == null && !relaunchStarted && !activityPaused && nativeStatesAvailable() },
@@ -493,6 +513,12 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     if (!fatalShown) {
       fpsHandler.postDelayed(fatalRunnable, FPS_INTERVAL_MS)
     }
+    fpsHandler.removeCallbacks(refreshRunnable)
+    if (AppPrefs(this).matchRefresh) {
+      fpsHandler.post(refreshRunnable)
+    } else {
+      refreshMatch.clear()
+    }
     fpsHandler.removeCallbacks(stateRequestRunnable)
     if (BuildConfig.DEBUG) {
       fpsHandler.postDelayed(stateRequestRunnable, STATE_POLL_MS)
@@ -535,6 +561,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
 
   override fun onPause() {
     fpsHandler.removeCallbacks(fpsRunnable)
+    fpsHandler.removeCallbacks(refreshRunnable)
     fpsHandler.removeCallbacks(fatalRunnable)
     fpsHandler.removeCallbacks(rumbleRunnable)
     router?.stopRumble()
@@ -545,6 +572,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
 
   override fun onDestroy() {
     fpsHandler.removeCallbacks(fpsRunnable)
+    fpsHandler.removeCallbacks(refreshRunnable)
     fpsHandler.removeCallbacks(fatalRunnable)
     fpsHandler.removeCallbacks(rumbleRunnable)
     loadingDialog?.dismiss()
@@ -1192,6 +1220,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     /** The FPS and stutter lines' update held back (OverlayPacer): tried again this soon. */
     private const val LINES_RETRY_MS = 50L
     private const val STATE_POLL_MS = 500L
+    private const val REFRESH_POLL_MS = 1000L
     private const val RUMBLE_INTERVAL_MS = 50L
     /** The relaunch's frame copy: how long it may take before the restart goes on without it. */
     private const val RELAUNCH_COPY_MS = 1000L
@@ -1199,6 +1228,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     private const val HELD_POLL_MS = 30L
     private const val HELD_MAX_MS = 20000L
     const val PREF_UNCAP = "uncap_fps"
+    const val PREF_MATCH_REFRESH = "match_refresh"
     const val PREF_ASYNC_SHADERS = "async_shaders"
     const val PREF_PREBUILD_SHADERS = "prebuild_shaders"
     const val PREF_SHOW_HITCHES = "show_hitches"
@@ -1221,6 +1251,10 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     /** Frame generation: "off", "starting", "x2".."x4", or "unavailable: <why>". */
     @JvmStatic
     external fun nativeGetFrameGenStatus(): String
+
+    /** The game's vblank rate in Hz (50, 59.94, a mod's 120), 0 before it runs. */
+    @JvmStatic
+    external fun nativeGetGuestHz(): Float
 
     /** Why the game can't run on this device (the GPU driver, or the game), or null. */
     @JvmStatic
