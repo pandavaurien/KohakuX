@@ -22,6 +22,20 @@ MCPX APU, ported from xemu.
 - The FPS overlay shows the game's rate and the rate shown: `FPS: 30 -> 60`.
 - Off by default. With it off, KohakuX runs as hakuX does.
 
+Also in KohakuX:
+
+- **Quick save and quick load on a controller**: **Select + L1** saves,
+  **Select + R1** loads. The quick save is a slot of its own, so it never
+  overwrites slots 1 to 10; it is listed as "Quick save" in the library's and
+  the in-game Load state lists. The game still gets Select, but not the L1 or
+  R1 pressed with it. On handhelds whose Select key sends Back, that works too.
+- **Match the screen's refresh rate** (Settings -> Display, off by default):
+  the screen is switched to the rate that shows every frame for the same time,
+  from the game's rate (50, 59.94 Hz, or a mod's 120 Hz) times frame
+  generation's multiplier. It helps a 60 Hz game on a 90 Hz screen, a 50 Hz
+  game on a screen with a 50 or 100 Hz mode, and frame generation x2 on a
+  120 Hz screen the phone keeps at 60 Hz.
+
 ### Setting it up
 
 Frame generation needs **your own copy of Lossless Scaling** (a paid app, on
@@ -36,7 +50,9 @@ a cache.
    Takes effect at the next game start.
 
 The first start with a new DLL takes a few seconds more while the shaders are
-translated; the game runs normally meanwhile.
+translated; the game runs normally meanwhile. LSFG 4's pipelines are kept in
+the game's pipeline cache, so the next starts build them in a fraction of a
+second.
 
 ### Good to know
 
@@ -48,6 +64,9 @@ translated; the game runs normally meanwhile.
 - It needs Vulkan 1.3 with the Vulkan memory model and `nullDescriptor`. A GPU
   without them turns the feature off with a message, and the game runs as usual.
 - Tested on Adreno with Turnip. Other GPUs (Mali, PowerVR) are untested.
+- With "Match the screen's refresh rate", frame generation x2 of a 30 fps game
+  gets a 60 Hz screen, x4 a 120 Hz one; without it the phone may keep the
+  screen at a rate that shows the frames unevenly.
 
 ## Install
 
