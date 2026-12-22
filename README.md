@@ -1,54 +1,106 @@
 # KohakuX
 
-KohakuX is an unofficial fork of [hakuX](https://github.com/rfandango/hakuX)
-(rfandango) that adds Lossless Scaling frame generation (x2 to x4, from your
-own `Lossless.dll`; see [the pull request](https://github.com/rfandango/hakuX/pulls)).
-Everything else is hakuX. It installs beside hakuX (its own app id), keeps its
-own data, and is free: the only releases are
-[this repository's](https://github.com/pandavaurien/KohakuX/releases).
-It has nothing to do with Lossless Scaling's authors, and ships none of their
-files. The text below is hakuX's.
+KohakuX is an unofficial fork of [hakuX](https://github.com/rfandango/hakuX), the
+original Xbox emulator for Android (arm64, tuned for Adreno GPUs), that adds
+**Lossless Scaling frame generation**: a 30 fps game shown at 60, 90 or 120 fps.
 
-# hakuX
+Everything else is hakuX. Its core runs the game's x86 code on a JIT (a FEX
+fork) under a reimplementation of the Xbox kernel, and draws by decoding the
+push buffer the game's own Direct3D sends the NV2A into Vulkan. Audio is the
+MCPX APU, ported from xemu.
 
-hakuX runs original Xbox games on Android (arm64), tuned for Adreno GPUs.
+> The frame generation is also offered to hakuX as a pull request. KohakuX
+> exists so it can be used and updated meanwhile, and it follows hakuX's
+> changes when there are some.
 
-Its core runs the game's x86 code on a JIT (a FEX fork) under a
-reimplementation of the Xbox kernel, and draws by decoding the push buffer
-the game's own Direct3D sends the NV2A into Vulkan. Audio is the MCPX APU,
-ported from xemu.
+## What it adds
 
-## hakuX is free
+- **Frame generation, x2 to x4** (LSFG 3.1 and LSFG 4), set for every game or
+  for one game.
+- **Motion detail** (automatic, 50, 75 or 100 % of the picture) and **LSFG 4
+  quality mode**: finer motion blurs less in fast scenes, and costs more GPU.
+- The FPS overlay shows the game's rate and the rate shown: `FPS: 30 -> 60`.
+- Off by default. With it off, KohakuX runs as hakuX does.
 
-hakuX is free, and always will be. The only official download is
-[hakuX's GitHub releases](https://github.com/rfandango/hakuX/releases).
+### Setting it up
 
-If you paid for hakuX in any way, shape or form, you were scammed. That
-includes a store purchase, a subscription, an in-app unlock, a "premium"
-build, or an app that repackages it. Ask for a refund wherever you paid, and
-get hakuX here for free.
+Frame generation needs **your own copy of Lossless Scaling** (a paid app, on
+Steam). KohakuX ships nothing of it: the interpolation shaders are read out of
+your `Lossless.dll` when the game starts, translated on the device, and kept in
+a cache.
+
+1. Copy `Lossless.dll` from Lossless Scaling's folder
+   (`steamapps/common/Lossless Scaling/`) to your phone.
+2. Settings -> Frame generation -> **Lossless.dll**, and pick it.
+3. Choose the multiplier (x2, x3, x4), the model, and the motion detail.
+   Takes effect at the next game start.
+
+The first start with a new DLL takes a few seconds more while the shaders are
+translated; the game runs normally meanwhile.
+
+### Good to know
+
+- The picture is shown one game frame late, as with any interpolation.
+- Fast scenes at a 30 fps base can blur. Motion detail 100 % and LSFG 4's
+  quality mode help.
+- The multiplier is capped by how many panel refreshes a game frame lasts: a
+  60 fps game on a 60 Hz panel generates nothing. A 120 Hz panel gives more room.
+- It needs Vulkan 1.3 with the Vulkan memory model and `nullDescriptor`. A GPU
+  without them turns the feature off with a message, and the game runs as usual.
+- Tested on Adreno with Turnip. Other GPUs (Mali, PowerVR) are untested.
+
+## Install
+
+KohakuX's APKs are the [releases of this repository](https://github.com/pandavaurien/KohakuX/releases).
+To follow them, add `https://github.com/pandavaurien/KohakuX` to
+[Obtainium](https://obtainium.imranr.dev/). The app can also check for updates
+by itself (Settings).
+
+KohakuX installs beside hakuX (its own app id, `io.github.pandavaurien.kohakux`)
+and keeps its own data. To bring your saves over: in hakuX, Settings -> Xbox
+hard disk -> **Back up everything**; in KohakuX, **Restore a backup**.
 
 ## Requirements
 
-- An arm64 Android device with Vulkan. Custom Turnip drivers can be loaded
-  for Adreno GPUs.
+- An arm64 Android device (Android 9 or later) with Vulkan. Custom Turnip
+  drivers can be loaded for Adreno GPUs.
 - Your own game images (ISO or XISO), dumped from discs you own.
+- For frame generation: Lossless Scaling's `Lossless.dll` (see above).
 
-No BIOS, MCPX ROM or hard disk image is needed. hakuX doesn't include any
+No BIOS, MCPX ROM or hard disk image is needed. KohakuX doesn't include any
 copyrighted Xbox software.
+
+## KohakuX is free
+
+KohakuX, like hakuX, is free. If you paid for it in any way, you were scammed.
+The only releases are this repository's.
 
 ## Building
 
-See [android/README.md](android/README.md).
+See [android/README.md](android/README.md). Releases are signed with the
+fork's own key, so a build of yours installs as an update only to a build
+signed with the same key.
+
+## Credits
+
+- [hakuX](https://github.com/rfandango/hakuX) by rfandango: everything that
+  makes it run Xbox games.
+- The frame generation passes: the Eden Emulator Project's port of
+  [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk), by way of
+  [ARMSX2](https://github.com/ARMSX2/ARMSX2).
+- The DXBC to SPIR-V translator: [DXVK](https://github.com/doitsujin/dxvk),
+  as packaged by [PancakeTAS/dxbc](https://github.com/PancakeTAS/dxbc).
+- Lossless Scaling is its authors' work. KohakuX has nothing to do with them.
 
 ## License
 
-hakuX is free software under the GNU General Public License, version 3 or
+KohakuX is free software under the GNU General Public License, version 3 or
 later ([COPYING](COPYING)): anyone who distributes it, or a work based on it,
 must make the complete source available under the same license. The code
-ported from xemu (the MCPX APU) and the third-party components keep their
-own licenses, listed in [LICENSE](LICENSE) and [licenses/](licenses/).
+ported from xemu (the MCPX APU), the frame generation code and the third-party
+components keep their own licenses, listed in [LICENSE](LICENSE) and
+[licenses/](licenses/).
 
 ## Notes
 
-- hakuX is not affiliated with Microsoft.
+- KohakuX is not affiliated with Microsoft, the hakuX project, or Lossless Scaling.
