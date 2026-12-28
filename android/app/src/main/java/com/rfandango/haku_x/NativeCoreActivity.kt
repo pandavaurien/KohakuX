@@ -31,6 +31,7 @@ import android.widget.TextView
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
 import androidx.documentfile.provider.DocumentFile
+import com.rfandango.haku_x.companion.CompanionPanel
 import com.rfandango.haku_x.data.AppPrefs
 import com.rfandango.haku_x.data.CheatInfo
 import com.rfandango.haku_x.data.FrameGen
@@ -435,6 +436,9 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     }
   }
 
+  /** The game's map and gauges on a second screen (Settings → Display: Companion on the second screen). */
+  private val companionPanel by lazy { CompanionPanel(this) { discUri } }
+
   /** A controller's Select + L1 (quick save) and Select + R1 (quick load): in a running game, no menu or editor up. */
   private val stateHotkeys = StateHotkeys(
     enabled = { menuDialogs == 0 && editorBar == null && !relaunchStarted && !activityPaused && nativeStatesAvailable() },
@@ -519,6 +523,11 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     } else {
       refreshMatch.clear()
     }
+    if (AppPrefs(this).companion && !dashboard) {
+      companionPanel.start()
+    } else {
+      companionPanel.stop()
+    }
     fpsHandler.removeCallbacks(stateRequestRunnable)
     if (BuildConfig.DEBUG) {
       fpsHandler.postDelayed(stateRequestRunnable, STATE_POLL_MS)
@@ -564,6 +573,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     fpsHandler.removeCallbacks(refreshRunnable)
     fpsHandler.removeCallbacks(fatalRunnable)
     fpsHandler.removeCallbacks(rumbleRunnable)
+    companionPanel.stop()
     router?.stopRumble()
     activityPaused = true
     syncPause() /* the emulation stops (the device suspends, another app in front) */

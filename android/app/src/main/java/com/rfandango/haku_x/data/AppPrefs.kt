@@ -51,6 +51,16 @@ class AppPrefs(context: Context) {
     get() = sp.getBoolean(NativeCoreActivity.PREF_UNCAP, false)
     set(value) = sp.edit { putBoolean(NativeCoreActivity.PREF_UNCAP, value) }
 
+  /** The running game's companion on a second screen (companion/CompanionPanel; read as a game starts or resumes). */
+  var companion: Boolean
+    get() = sp.getBoolean("companion", true)
+    set(value) = sp.edit { putBoolean("companion", value) }
+
+  /** The companion's road speeds in miles, or null until the player chose. */
+  var companionMiles: Boolean?
+    get() = if (sp.contains("companion_miles")) sp.getBoolean("companion_miles", false) else null
+    set(value) = sp.edit { if (value == null) remove("companion_miles") else putBoolean("companion_miles", value) }
+
   /** The screen's refresh rate matched to the game's frames (RefreshRateMatch; read as a game starts or resumes). */
   var matchRefresh: Boolean
     get() = sp.getBoolean(NativeCoreActivity.PREF_MATCH_REFRESH, false)

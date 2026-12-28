@@ -83,6 +83,7 @@ fun SettingsScreen(
   var removing by remember { mutableStateOf<Uri?>(null) }
   var uncapped by remember { mutableStateOf(prefs.uncapped) }
   var matchRefresh by remember { mutableStateOf(prefs.matchRefresh) }
+  var companion by remember { mutableStateOf(prefs.companion) }
   var asyncShaders by remember { mutableStateOf(prefs.asyncShaders) }
   var prebuildShaders by remember { mutableStateOf(prefs.prebuildShaders) }
   var consoleTiming by remember { mutableStateOf(prefs.consoleTiming) }
@@ -227,6 +228,12 @@ fun SettingsScreen(
         summary = stringResource(R.string.settings_match_refresh_desc),
         checked = matchRefresh,
         onChange = { matchRefresh = it; prefs.matchRefresh = it },
+      )
+      SwitchItem(
+        title = stringResource(R.string.settings_companion),
+        summary = stringResource(R.string.settings_companion_desc),
+        checked = companion,
+        onChange = { companion = it; prefs.companion = it },
       )
       ListItem(
         headlineContent = { Text(stringResource(R.string.settings_aspect)) },
