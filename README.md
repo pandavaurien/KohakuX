@@ -35,6 +35,13 @@ Also in KohakuX:
   generation's multiplier. It helps a 60 Hz game on a 90 Hz screen, a 50 Hz
   game on a screen with a 50 or 100 Hz mode, and frame generation x2 on a
   120 Hz screen the phone keeps at 60 Hz.
+- **A companion on the second screen** (Settings -> Display, on by default),
+  for handhelds such as the AYN Thor: the game's map, icons, clock, money,
+  health, armour, wanted level and speed, read from the running game and drawn
+  with the pictures of your own disc. Tap the map to zoom, hold it to pin a
+  place. European versions of GTA III, Vice City and San Andreas only; in any
+  other game the second screen is left alone. The panels are adapted from
+  [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
 
 ### Setting it up
 
