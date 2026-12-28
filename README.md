@@ -37,17 +37,10 @@ Also in KohakuX:
   120 Hz screen the phone keeps at 60 Hz.
 - **A companion on the second screen** (Settings -> Display, on by default),
   for handhelds such as the AYN Thor: the game's map and gauges, read from the
-  running game and drawn with the pictures of your own disc. In GTA III, Vice
-  City and San Andreas the street map with its icons, clock, money, health,
-  armour, wanted level and speed; tap the map to zoom, hold it to pin a place.
-  In OutRun 2006 the road with you and the other cars, the course, the dial,
-  the times and the score, hearts or position; tap the road to zoom. In Beyond
-  Good & Evil the map of the floor you are on, what there is to do, everyone's
-  hearts, pearls, money and what Jade carries; tap the map to zoom. In Metal
-  Gear Solid 2: Substance the Soliton radar with its alert, evasion and caution
-  phases, life and breath, and the weapon and item in use. European versions
-  only; in any other game the second screen is left alone. The panels are
-  adapted from [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
+  running game and drawn with the game's own pictures. Tap a map to zoom. The
+  games that have one are [listed below](#games-with-a-companion); in any other
+  the second screen is left alone. The panels are adapted from
+  [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
 
 ### Setting it up
 
@@ -80,6 +73,36 @@ second.
 - With "Match the screen's refresh rate", frame generation x2 of a 30 fps game
   gets a 60 Hz screen, x4 a 120 Hz one; without it the phone may keep the
   screen at a rate that shows the frames unevenly.
+
+### Games with a companion
+
+A companion goes by where one version of a game keeps things in memory, so it
+appears with the version named here and not with another one.
+
+| Game | Version | On the second screen |
+| --- | --- | --- |
+| GTA III, Vice City, San Andreas | Europe | Street map with its icons, clock, money, health, armour, wanted level, speed. Hold the map to pin a place |
+| OutRun 2006: Coast 2 Coast | USA, Europe | The road with the other cars, course, dial, times, score, hearts or position |
+| Burnout 3: Takedown | Europe (Fr, De, It) | Where the rivals are, speed with its last half minute |
+| FlatOut 2 | USA, Europe | Course with everybody on it, position, lap, drivers, dial; derbies and stunts |
+| Need for Speed: Underground | Europe | Course, lap and position, times, table, dial with the nitrous |
+| Need for Speed: Underground 2 | Europe | City map, dial, the race or the money |
+| Need for Speed: Most Wanted | France; Black Edition USA | City map, dial, the race or the pursuit, money |
+| Need for Speed: Carbon | France | City map with its districts, course, race, dial |
+| Midnight Club 3: DUB Edition, and Remix | Europe | City map with races, garages and rivals, checkpoints, standings, dial, damage |
+| Driv3r | USA, Europe | City map with the goal and the police, health, felony, damage, speed, weapon, clock |
+| True Crime: New York City | Europe (Fr, Es, It) | All of Manhattan with the crime in each precinct, the streets around, badge, money, health, weapon, good and bad cop, task |
+| The Godfather | France | City map with the families' places, money, health, respect, weapon, what there is to do, vendettas |
+| Spider-Man (2002) | France | Compass and altimeter, health, web, foes, what the level is about |
+| Spider-Man 2 | Europe (Fr, De, Es) | City map with the game's markers, health, reflexes, the wound-up jump |
+| Ultimate Spider-Man | Europe (Fr, De, Es, It) | City map with the game's markers, health of heroes and foes |
+| Batman Begins | Europe | Health, the enemy's card, the bars the game shows by turns |
+| Batman: Rise of Sin Tzu | Europe | Both players' gauges and gadgets, goals, time |
+| Marvel: Ultimate Alliance | USA, Europe | Explored map, the four heroes, powers, objectives, credits |
+| Baldur's Gate: Dark Alliance, and II | Europe | Uncovered map, quest, gauges, spells, potions, gold, weight, what is in both hands |
+| Beyond Good & Evil | Europe | Map of the floor, what there is to do, hearts, pearls, money, what Jade carries |
+| Metal Gear Solid 2: Substance | Europe | Soliton radar with its alert phases, life and breath, weapon and item in use |
+| Sonic Heroes | Europe | Score, time, rings, the team and its gauge |
 
 ## Install
 
