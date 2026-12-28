@@ -43,9 +43,11 @@ Also in KohakuX:
   In OutRun 2006 the road with you and the other cars, the course, the dial,
   the times and the score, hearts or position; tap the road to zoom. In Beyond
   Good & Evil the map of the floor you are on, what there is to do, everyone's
-  hearts, pearls, money and what Jade carries; tap the map to zoom. European
-  versions only; in any other game the second screen is left alone. The panels
-  are adapted from [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
+  hearts, pearls, money and what Jade carries; tap the map to zoom. In Metal
+  Gear Solid 2: Substance the Soliton radar with its alert, evasion and caution
+  phases, life and breath, and the weapon and item in use. European versions
+  only; in any other game the second screen is left alone. The panels are
+  adapted from [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
 
 ### Setting it up
 
