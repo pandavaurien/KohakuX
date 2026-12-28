@@ -180,7 +180,7 @@
   <string name="settings_match_refresh">Match the screen\'s refresh rate</string>
   <string name="settings_match_refresh_desc">Switches the screen to a rate that shows every frame for the same time, where the phone would leave it at one that doesn\'t: a 60 Hz game on a 90 Hz screen, a 50 Hz European game on a screen with a 50 or 100 Hz mode, or frame generation x2 on a 120 Hz screen the phone keeps at 60. Off: the phone chooses.</string>
   <string name="settings_companion">Companion on the second screen</string>
-  <string name="settings_companion_desc">On a handheld with two screens, or with a second one connected, shows the game\'s map and gauges there. For Grand Theft Auto III, Vice City and San Andreas (European discs).</string>
+  <string name="settings_companion_desc">On a handheld with two screens, or with a second one connected, shows the game\'s map and gauges there. For Grand Theft Auto III, Vice City and San Andreas and OutRun 2006 (European discs).</string>
   <string name="companion_tap_zoom">TAP TO ZOOM</string>
   <string name="companion_hold_pin">HOLD TO PIN</string>
   <string name="companion_hold_clear">HOLD TO CLEAR</string>

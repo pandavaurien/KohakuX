@@ -36,12 +36,14 @@ Also in KohakuX:
   game on a screen with a 50 or 100 Hz mode, and frame generation x2 on a
   120 Hz screen the phone keeps at 60 Hz.
 - **A companion on the second screen** (Settings -> Display, on by default),
-  for handhelds such as the AYN Thor: the game's map, icons, clock, money,
-  health, armour, wanted level and speed, read from the running game and drawn
-  with the pictures of your own disc. Tap the map to zoom, hold it to pin a
-  place. European versions of GTA III, Vice City and San Andreas only; in any
-  other game the second screen is left alone. The panels are adapted from
-  [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
+  for handhelds such as the AYN Thor: the game's map and gauges, read from the
+  running game and drawn with the pictures of your own disc. In GTA III, Vice
+  City and San Andreas the street map with its icons, clock, money, health,
+  armour, wanted level and speed; tap the map to zoom, hold it to pin a place.
+  In OutRun 2006 the road with you and the other cars, the course, the dial,
+  the times and the score, hearts or position; tap the road to zoom. European
+  versions only; in any other game the second screen is left alone. The panels
+  are adapted from [ARMSX2](https://github.com/ARMSX2/ARMSX2)'s.
 
 ### Setting it up
 
