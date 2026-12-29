@@ -90,6 +90,7 @@ appears with the version named here and not with another one.
 | Need for Speed: Most Wanted | France; Black Edition USA | City map, dial, the race or the pursuit, money |
 | Need for Speed: Carbon | France | City map with its districts, course, race, dial |
 | Midnight Club 3: DUB Edition, and Remix | Europe | City map with races, garages and rivals, checkpoints, standings, dial, damage |
+| Scarface: The World Is Yours | USA, Europe | Miami, the islands and the floors of buildings with the game's marks, the police and their search, money, health, balls, speed, weapon |
 | Driv3r | USA, Europe | City map with the goal and the police, health, felony, damage, speed, weapon, clock |
 | True Crime: New York City | Europe (Fr, Es, It) | All of Manhattan with the crime in each precinct, the streets around, badge, money, health, weapon, good and bad cop, task |
 | The Godfather | France | City map with the families' places, money, health, respect, weapon, what there is to do, vendettas |
@@ -98,10 +99,16 @@ appears with the version named here and not with another one.
 | Ultimate Spider-Man | Europe (Fr, De, Es, It) | City map with the game's markers, health of heroes and foes |
 | Batman Begins | Europe | Health, the enemy's card, the bars the game shows by turns |
 | Batman: Rise of Sin Tzu | Europe | Both players' gauges and gadgets, goals, time |
+| Mortal Kombat: Shaolin Monks | USA, Europe | Special moves, combos and fatalities by button, map of the room, both players' gauges |
 | Marvel: Ultimate Alliance | USA, Europe | Explored map, the four heroes, powers, objectives, credits |
 | Baldur's Gate: Dark Alliance, and II | Europe | Uncovered map, quest, gauges, spells, potions, gold, weight, what is in both hands |
 | Beyond Good & Evil | Europe | Map of the floor, what there is to do, hearts, pearls, money, what Jade carries |
 | Metal Gear Solid 2: Substance | Europe | Soliton radar with its alert phases, life and breath, weapon and item in use |
+| Black | Europe | Both weapons with their rounds, health, first aid kits, grenades, objectives |
+| Call of Duty 3 | Europe (Fr, It) | Compass or map with its marks, objectives, weapon in hand, grenades |
+| Battlefield 2: Modern Combat | Europe (Fr, De, It) | Mission map with the radar, goals, health, vehicle, weapons, score, clock. The campaign only |
+| The Lord of the Rings: The Return of the King | USA | The hero with his weapon, health, experience, arrows, momentum |
+| Crash Twinsanity | Europe | The place with its gems, and the counters |
 | Sonic Heroes | Europe | Score, time, rings, the team and its gauge |
 
 ## Install
